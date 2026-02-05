@@ -1,0 +1,21 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { Member } from 'src/Models/Member';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class MemberService {
+
+  constructor(private httpClient:HttpClient) { }
+
+  GetAllMembers():Observable<Member[]> { //Observable c'est un type de retour qui représente une valeur qui peut être disponible maintenant ou dans le futur, ou jamais. C'est utilisé pour gérer les opérations asynchrones, comme les requêtes HTTP. Ici, on dit que cette méthode va retourner un Observable qui émettra un tableau de Member lorsque la requête HTTP sera terminée.
+    //generer une requete http
+    return this.httpClient.get<Member[]>('http://localhost:3000/members'); //le type de retour est un tableau de Member
+
+  }
+  addMember(member: Member): Observable<void>{
+    return this.httpClient.post<void>('http://localhost:3000/members', member); //void maaneha j'attend rien en retour, mch lezem l backend yraja3li 7aja
+  }
+}

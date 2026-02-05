@@ -1,23 +1,22 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Member } from 'src/Models/Member';
+import { MemberService } from 'src/Services/member.service';
 
 @Component({
   selector: 'app-member',
   templateUrl: './member.component.html',
   styleUrls: ['./member.component.css']
 })
-export class MemberComponent {
-  dataSource: any[] = [ // for now it's "any", if i had modéle it would be member (object)?? //datasource is a table??
-    {
-      id: '1234',
-      cin: '24578',
-      name: 'imen',
-      type: 'teacher',
-      createdDate: '12/12/2020'
-    },{}
+export class MemberComponent implements OnInit {
 
-  ]
+  //dependency injection
+  constructor(private MS: MemberService) { }
+  dataSource: Member[] = []  // for now it's "any", if i had modéle it would be Member (object)?? //datasource is a table??
 
-  displayedColumns: string[] = ['id', 'cin', 'name', 'type', 'createdDate','action']; //table headers
+  displayedColumns: string[] = ['id', 'cin', 'name', 'type', 'createdDate', 'action']; //table headers
 
-
+  ngOnInit(): void {
+    //appeler le service et attendre la reponse
+    this.MS.GetAllMembers().subscribe((data) => {this.dataSource = data;})
+  }
 }
