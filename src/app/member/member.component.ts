@@ -9,7 +9,7 @@ import { MemberService } from 'src/Services/member.service';
 })
 export class MemberComponent implements OnInit {
 
-  //dependency injection
+  //dependency injection to assure decoupling between the component and the service
   constructor(private MS: MemberService) { }
   dataSource: Member[] = []  // for now it's "any", if i had modéle it would be Member (object)?? //datasource is a table??
 
@@ -18,5 +18,11 @@ export class MemberComponent implements OnInit {
   ngOnInit(): void {
     //appeler le service et attendre la reponse
     this.MS.GetAllMembers().subscribe((data) => {this.dataSource = data;})
+  }
+  delete(id: string) {
+    this.MS.deleteMember(id).subscribe(() => {
+      this.MS.GetAllMembers().subscribe((data) => {this.dataSource = data;})
+    })
+
   }
 }
