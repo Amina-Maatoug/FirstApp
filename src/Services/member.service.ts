@@ -22,4 +22,16 @@ export class MemberService {
   deleteMember(id: string): Observable<void> {
     return this.httpClient.delete<void>(`http://localhost:3000/members/${id}`);
   }
+
+  GetMemberById(id: string): Observable<Member> {
+    return this.httpClient.get<Member>(`http://localhost:3000/members/${id}`);
+  }
+
+  updateMember(id: string, member: Member): Observable<void> {
+    return this.httpClient.put<void>(`http://localhost:3000/members/${id}`, member); //hedhi put
+  }
+
+  updateMember2(id: string, type: string): Observable<void> {
+    return this.httpClient.patch<void>(`http://localhost:3000/members/${id}`, {Type: type}); //hedhi patch, patch bech ybadel ghir le champ eli 3titou, put bech ybadel kol les champs, si tu veux mettre à jour un membre et que tu utilises put, tu dois envoyer tous les champs du membre, même ceux qui ne sont pas modifiés, sinon ils seront supprimés, avec patch tu peux envoyer seulement les champs que tu veux modifier
+  }
 }
