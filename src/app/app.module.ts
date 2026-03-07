@@ -24,6 +24,9 @@ import { ToolsComponent } from './tools/tools.component';
 import { ArticleComponent } from './article/article.component';
 import { EventComponent } from './event/event.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
+import {MatPaginatorModule} from '@angular/material/paginator';
+import {MatSortModule} from '@angular/material/sort';
+import { EvtCreateComponent } from './evt-create/evt-create.component';
 
 @NgModule({
   declarations: [
@@ -35,7 +38,8 @@ import { DashboardComponent } from './dashboard/dashboard.component';
     ToolsComponent,
     ArticleComponent,
     EventComponent,
-    DashboardComponent
+    DashboardComponent,
+    EvtCreateComponent
   ],
   imports: [
     BrowserModule,
@@ -53,7 +57,10 @@ import { DashboardComponent } from './dashboard/dashboard.component';
     MatSidenavModule,
     MatToolbarModule,
     MatListModule,
-    MatMenuModule
+    MatMenuModule,
+    MatPaginatorModule,
+    MatSortModule,
+    MatPaginatorModule
   ],
   providers: [],
   bootstrap: [AppComponent]

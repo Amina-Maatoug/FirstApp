@@ -21,5 +21,56 @@
       "type": "dkfjvndf",
       "createdDate": "5646"
     }
+  ],
+  "Events": [
+    {
+      "id": "1",
+      "titre": "Event 1",
+      "datedebut": "2024-07-01",
+      "dateFin": "2024-07-02",
+      "Lieu": "Location 1"
+    },
+    {
+      "id": "2",
+      "titre": "Event 2",
+      "datedebut": "2024-08-01",
+      "dateFin": "2024-08-02",
+      "Lieu": "Location 2"
+    },
+    {
+      "id": "3",
+      "titre": "Event 3",
+      "datedebut": "2024-09-01",
+      "dateFin": "2024-09-02",
+      "Lieu": "Location 3"
+    },
+    {
+      "id": "4",
+      "titre": "Event 4",
+      "datedebut": "2024-10-01",
+      "dateFin": "2024-10-02",
+      "Lieu": "Location 4"
+    },
+    {
+      "id": "5",
+      "titre": "Event 5",
+      "datedebut": "2024-11-01",
+      "dateFin": "2024-11-02",
+      "Lieu": "Location 5"
+    },
+    {
+      "id": "6",
+      "titre": "Event 6",
+      "datedebut": "2024-12-01",
+      "dateFin": "2024-12-02",
+      "Lieu": "Location 6"
+    },
+    {
+      "id": "7",
+      "titre": "Event 7",
+      "datedebut": "2024-08-01",
+      "dateFin": "2024-08-02",
+      "Lieu": "Location 7"
+    }
   ]
 }
