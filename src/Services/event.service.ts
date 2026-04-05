@@ -13,4 +13,14 @@ export class EventService {
   GetAllEvents():Observable<Evt[]>{
     return this.http.get<Evt[]>('http://localhost:3000/Events')
   }
+  addEvent(evt: Evt): Observable<Evt> {
+    return this.http.post<Evt>('http://localhost:3000/Events', evt);
+  }
+  getEventById(id: String): Observable<Evt> {
+    return this.http.get<Evt>(`http://localhost:3000/Events/${id}`);
+  }
+  updateEvent(evt: Evt, id: String): Observable<Evt> {
+    return this.http.put<Evt>(`http://localhost:3000/Events/${id}`, evt);
+  }
 }
+

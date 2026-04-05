@@ -27,6 +27,9 @@ import { DashboardComponent } from './dashboard/dashboard.component';
 import {MatPaginatorModule} from '@angular/material/paginator';
 import {MatSortModule} from '@angular/material/sort';
 import { EvtCreateComponent } from './evt-create/evt-create.component';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import {MatNativeDateModule} from '@angular/material/core';
+import { EvtDetailsComponent } from './evt-details/evt-details.component';
 
 @NgModule({
   declarations: [
@@ -39,7 +42,8 @@ import { EvtCreateComponent } from './evt-create/evt-create.component';
     ArticleComponent,
     EventComponent,
     DashboardComponent,
-    EvtCreateComponent
+    EvtCreateComponent,
+    EvtDetailsComponent
   ],
   imports: [
     BrowserModule,
@@ -60,7 +64,9 @@ import { EvtCreateComponent } from './evt-create/evt-create.component';
     MatMenuModule,
     MatPaginatorModule,
     MatSortModule,
-    MatPaginatorModule
+    MatPaginatorModule,
+    MatDatepickerModule,
+    MatNativeDateModule
   ],
   providers: [],
   bootstrap: [AppComponent]
