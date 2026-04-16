@@ -30,6 +30,10 @@ import { EvtCreateComponent } from './evt-create/evt-create.component';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import {MatNativeDateModule} from '@angular/material/core';
 import { EvtDetailsComponent } from './evt-details/evt-details.component';
+import { firebaseConfig } from './environment';
+import { AngularFireModule } from '@angular/fire/compat';
+import { AngularFireAuthModule } from '@angular/fire/compat/auth';
+import { LoginComponent } from './login/login.component';
 
 @NgModule({
   declarations: [
@@ -43,7 +47,8 @@ import { EvtDetailsComponent } from './evt-details/evt-details.component';
     EventComponent,
     DashboardComponent,
     EvtCreateComponent,
-    EvtDetailsComponent
+    EvtDetailsComponent,
+    LoginComponent
   ],
   imports: [
     BrowserModule,
@@ -66,7 +71,9 @@ import { EvtDetailsComponent } from './evt-details/evt-details.component';
     MatSortModule,
     MatPaginatorModule,
     MatDatepickerModule,
-    MatNativeDateModule
+    MatNativeDateModule,
+    AngularFireModule.initializeApp(firebaseConfig),
+    AngularFireAuthModule,
   ],
   providers: [],
   bootstrap: [AppComponent]

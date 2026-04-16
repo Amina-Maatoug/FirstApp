@@ -6,13 +6,18 @@ import { ToolsComponent } from './tools/tools.component';
 import { ArticleComponent } from './article/article.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { EventComponent } from './event/event.component';
+import { LoginComponent } from './login/login.component';
 //this file is used to define the routes of the application, it will be used to navigate between different components
 const routes: Routes = [{
   path: 'create',
   component: MemberFormComponent
 },
   {
-    path: '',
+    path: 'login',
+    component: LoginComponent
+  },
+  {
+    path: 'member',
     component: MemberComponent
   },
   {

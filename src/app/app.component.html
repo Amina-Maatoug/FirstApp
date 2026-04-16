@@ -6,16 +6,13 @@
     <title>Document</title>
   </head>
   <body>
-    <!--{{ title }}-->
-    <!--string interloation-->
-
-    <!--appel STATIQUE lel selector, this is how u bring different components, LATER BCH YWALLI à travers les routes: DYNAMIQUE-->
-    <!-- <app-member></app-member> -->
-
     <router-outlet></router-outlet>
-    <!-- THIS is dynamique -->
-    <app-template></app-template>
-    <!-- <app-confirm></app-confirm> -->
-    <!-- <app-member-form></app-member-form> -->
+    <div *ngIf="!isLogin">
+      <app-template></app-template>
+    </div>
+
+    <div *ngIf="isLogin">
+      <app-login></app-login>
+    </div>
   </body>
 </html>

@@ -1,10 +1,15 @@
 import { Component } from '@angular/core';
-
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+  templateUrl: './app.component.html', styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'FirstApp';
+    constructor(public router: Router) { }
+  title = 'FirstApp'; isLogin: boolean = false;
+  ngOnInit() {
+    this.router.events.subscribe(() => {
+      this.isLogin = this.router.url.includes('login'); console.log("isLogin: ", this.isLogin);
+    });
+  }
 }
