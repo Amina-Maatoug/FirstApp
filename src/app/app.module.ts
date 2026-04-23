@@ -34,6 +34,9 @@ import { firebaseConfig } from './environment';
 import { AngularFireModule } from '@angular/fire/compat';
 import { AngularFireAuthModule } from '@angular/fire/compat/auth';
 import { LoginComponent } from './login/login.component';
+import {MatButtonModule} from '@angular/material/button';
+import {MatCardModule} from '@angular/material/card';
+import { NgChartsModule } from 'ng2-charts';
 
 @NgModule({
   declarations: [
@@ -74,6 +77,10 @@ import { LoginComponent } from './login/login.component';
     MatNativeDateModule,
     AngularFireModule.initializeApp(firebaseConfig),
     AngularFireAuthModule,
+    MatButtonModule,
+    MatCardModule,
+    NgChartsModule
+
   ],
   providers: [],
   bootstrap: [AppComponent]
